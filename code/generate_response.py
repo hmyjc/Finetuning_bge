@@ -5,7 +5,7 @@ import vllm
 import pandas as pd
 def generate_prompt(row):
     sp="Your task: Identify the misconception behind Incorrect Answer. Answer concisely and generically inside <response>$$INSERT TEXT HERE$$</response>.\nBefore answering the question think step by step concisely in 1-2 sentence inside <thinking>$$INSERT TEXT HERE$$</thinking> tag and respond your final misconception inside <response>$$INSERT TEXT HERE$$</response> tag."
-    Prompt=f"Question:{row['QuestionText']}\nIncorrect Answer:{row['AnswerText']}\nCorrect Answer:{row['Correct Answer']}\nConstruct Name:{row['ConstructName']}\nSubject Name:{row['ConstructName']}\n{sp}"
+    prompt=f"Question:{row['QuestionText']}\nIncorrect Answer:{row['AnswerText']}\nCorrect Answer:{row['Correct Answer']}\nConstruct Name:{row['ConstructName']}\nSubject Name:{row['ConstructName']}\n{sp}"
     return prompt
 def extract_response(text):
     return ",".join(re.findall(r"<response>(.*?)</response>", text)).strip()

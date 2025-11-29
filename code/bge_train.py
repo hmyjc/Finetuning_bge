@@ -33,6 +33,10 @@ if __name__ == "__main__":
 
     model = get_model(cfg)
     loss = MultipleNegativesRankingLoss(model)
+    
+    # 根据配置决定是否使用wandb
+    report_to = "wandb" if cfg.get("WANDB", False) else "none"
+    
     args = SentenceTransformerTrainingArguments(
         # Required parameter:
         output_dir=cfg.OUTPUT_PATH,
@@ -54,7 +58,7 @@ if __name__ == "__main__":
         save_steps=0.1,
         save_total_limit=2,
         logging_steps=100,
-        report_to=REPORT_TO,  # Will be used in W&B if `wandb` is installed
+        report_to=report_to,  # Will be used in W&B if `wandb` is installed
         run_name=cfg.EXP_NAME,
         do_eval=False
     )
